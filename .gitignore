@@ -1,0 +1,10 @@
+# Build do Rust/Tauri (vários GB)
+/src-tauri/target/
+/src-tauri/gen/schemas/
+# Capturas de trabalho (as do README ficam em docs/imagens)
+/ferramentas/capturas/
+# Logs, segredos e temporários
+*.log
+.env
+node_modules/
+Thumbs.db

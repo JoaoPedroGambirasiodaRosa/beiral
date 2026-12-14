@@ -1,0 +1,25 @@
+/* Alerta (bateria, carregador, fim do timer): ícone em círculo colorido + título e detalhe.
+   --c = cor do círculo em "r, g, b" (fundo a 18%, ícone cheio). */
+.al-ic {
+  --c: 255, 255, 255;
+  width: calc(36 * var(--u)); height: calc(36 * var(--u));
+  flex: none;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(var(--c), 0.18);
+  color: rgb(var(--c));
+}
+/* Alerta entra com "pop" do ícone (uma vez por exibição) */
+@keyframes pop { from { scale: 0.6; } to { scale: 1; } }
+.v-alerta.on .al-ic { animation: pop 300ms var(--mola) 110ms both; }
+.al-ic .ic { width: calc(21 * var(--u)); height: calc(21 * var(--u)); stroke-width: 1.6; }
+.v-alerta.fraca   .al-ic { --c: 255, 159, 10; }
+.v-alerta.critica .al-ic { --c: 255, 69, 58; }
+.v-alerta.carga   .al-ic { --c: 48, 209, 88; }
+.v-alerta.tmr     .al-ic { --c: 255, 159, 10; }
+.v-alerta.claude  .al-ic { --c: 255, 159, 10; }
+.v-alerta.reuniao .al-ic { --c: 48, 209, 88; }
+.v-alerta.off     .al-ic { --c: 255, 255, 255; background: rgba(255,255,255,0.12); }
+.al-txt { display: flex; flex-direction: column; gap: calc(1 * var(--u)); min-width: 0; }
+.al-txt b { font-size: calc(15 * var(--u)); font-weight: 600; line-height: calc(20 * var(--u)); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.al-txt span { font-size: calc(13.5 * var(--u)); line-height: calc(18 * var(--u)); color: var(--texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

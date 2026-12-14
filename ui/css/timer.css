@@ -1,0 +1,27 @@
+/* Timer e cronômetro: ilha fechada (ícone à esquerda, tempo à direita) e o widget do Início. Cor em --tcor. */
+.v-timer { color: var(--tcor); }
+.v-timer .ic { width: calc(17 * var(--u)); height: calc(17 * var(--u)); stroke-width: 1.8; }
+.tp-txt { font-size: calc(15 * var(--u)); font-weight: 600; letter-spacing: 0; line-height: 1; }
+#palco.tmr-pausa .tp-txt, #palco.tmr-pausa .v-timer .ic { opacity: 0.55; }
+
+.tx-info { display: flex; flex-direction: column; gap: calc(4 * var(--u)); min-width: 0; }
+.tx-rot { display: flex; align-items: center; gap: calc(6 * var(--u)); color: var(--tcor); font-size: calc(12 * var(--u)); font-weight: 600; letter-spacing: 0.01em; line-height: calc(16 * var(--u)); }
+.tx-rot .ic { width: calc(15 * var(--u)); height: calc(15 * var(--u)); stroke-width: 1.9; }
+.tx-tempo { font-family: var(--fonte-rel); font-size: calc(36 * var(--u)); font-weight: 400; letter-spacing: -0.025em; line-height: calc(40 * var(--u)); color: var(--texto); }
+#palco.tmr-pausa .tx-tempo { color: var(--texto-2); }
+.tx-bt { display: flex; align-items: center; gap: calc(8 * var(--u)); }
+.tx-bt button {
+  display: grid; place-items: center;
+  width: calc(36 * var(--u)); height: calc(36 * var(--u));
+  border-radius: 50%;
+  background: var(--ficha);
+  color: var(--texto);
+  transition: background var(--t-btn) ease, scale 240ms var(--mola);
+}
+.tx-bt button:hover { background: var(--ficha-hover); }
+.tx-bt button:active { scale: 0.92; background: var(--f-ativo); transition-duration: 60ms; }
+.tx-bt button .ic { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+.tx-bt .pausa { background: color-mix(in srgb, var(--tcor) 22%, transparent); color: var(--tcor); }
+.tx-bt .pausa:hover { background: color-mix(in srgb, var(--tcor) 34%, transparent); }
+.tx-bt .mais { width: auto; padding: 0 calc(14 * var(--u)); border-radius: 999px; font-size: calc(13.5 * var(--u)); font-weight: 600; line-height: 1; }
+#palco.cron .tx-bt .mais { display: none; }

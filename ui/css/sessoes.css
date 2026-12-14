@@ -1,0 +1,28 @@
+/* Claude Code ao vivo: ilha fechada "trabalhando" (ícone à esquerda, tempo à direita) e o widget de
+   sessões do Início (coluna da direita). Estados: trabalhando = branco, esperando = laranja, terminou = verde.
+   --c = cor do estado em "r, g, b". */
+
+/* ---------- Beiral fechada ---------- */
+.tb-ic {
+  width: calc(24 * var(--u)); height: calc(24 * var(--u)); flex: none;
+  display: grid; place-items: center; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14); color: var(--texto);
+}
+.tb-ic .ic { width: calc(15 * var(--u)); height: calc(15 * var(--u)); stroke-width: 1.9; }
+.tb-t { flex: none; font-size: calc(13.5 * var(--u)); font-weight: 600; line-height: 1; color: var(--texto); }
+
+/* ---------- Widget do Início ---------- */
+.w-sessoes { justify-content: center; gap: calc(6 * var(--u)); }
+.ss-row { --c: 255, 255, 255; display: flex; align-items: center; gap: calc(10 * var(--u)); height: calc(34 * var(--u)); min-width: 0; }
+.ss-row.esperando { --c: 255, 159, 10; }
+.ss-row.terminou { --c: 48, 209, 88; }
+.ss-ic {
+  width: calc(28 * var(--u)); height: calc(28 * var(--u)); flex: none;
+  display: grid; place-items: center; border-radius: 50%;
+  background: rgba(var(--c), 0.16); color: rgb(var(--c));
+}
+.ss-ic .ic { width: calc(15 * var(--u)); height: calc(15 * var(--u)); stroke-width: 1.9; }
+.ss-txt { display: flex; flex-direction: column; min-width: 0; }
+.ss-txt b { font-size: calc(13.5 * var(--u)); font-weight: 600; line-height: calc(18 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ss-txt span { font-size: calc(12 * var(--u)); line-height: calc(15 * var(--u)); color: rgb(var(--c)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ss-row:not(.esperando):not(.terminou) .ss-txt span { color: var(--texto-2); }

@@ -1,0 +1,50 @@
+/* Agenda: lista dos próximos eventos agrupados por dia, configuração do link e widget de reunião do Início */
+
+/* ---------- Aba ---------- */
+.ag-lista { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.25) transparent; }
+.ag-grupo { display: flex; flex-direction: column; gap: calc(4 * var(--u)); margin-bottom: calc(6 * var(--u)); }
+.ag-dia { height: calc(18 * var(--u)); font-size: calc(12 * var(--u)); font-weight: 600; line-height: calc(18 * var(--u)); letter-spacing: 0.01em; color: var(--texto-2); }
+.ag-ev { display: flex; align-items: center; gap: calc(12 * var(--u)); min-height: calc(40 * var(--u)); padding: calc(3 * var(--u)) calc(10 * var(--u)); border-radius: calc(12 * var(--u)); background: var(--ficha); }
+.ag-hora { flex: none; width: calc(56 * var(--u)); display: flex; flex-direction: column; }
+:root:not([lang^="pt"]) .ag-hora { width: calc(78 * var(--u)); }   /* relógio de 12 h: "to 10:30 PM" */
+.ag-hora b { font-size: calc(13.5 * var(--u)); font-weight: 600; line-height: calc(18 * var(--u)); }
+.ag-hora span { font-size: calc(12 * var(--u)); line-height: calc(14 * var(--u)); color: var(--texto-3); }
+.ag-ev.agora .ag-hora b { color: var(--verde); }
+.ag-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ag-info b { font-size: calc(13.5 * var(--u)); font-weight: 600; line-height: calc(18 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ag-info span { font-size: calc(12 * var(--u)); line-height: calc(15 * var(--u)); color: var(--texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ag-faixa { display: flex; align-items: center; gap: calc(8 * var(--u)); height: calc(26 * var(--u)); padding: 0 calc(10 * var(--u)); border-radius: 999px; background: var(--ficha); }
+.ag-faixa .ic { width: calc(14 * var(--u)); height: calc(14 * var(--u)); color: var(--texto-2); }
+.ag-faixa b { flex: 1; min-width: 0; font-size: calc(13.5 * var(--u)); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ag-faixa span { font-size: calc(12 * var(--u)); color: var(--texto-3); }
+.ag-erro { margin-bottom: calc(6 * var(--u)); font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u)); color: var(--laranja); }
+.ag-nada { padding-top: calc(10 * var(--u)); font-size: calc(13.5 * var(--u)); color: var(--texto-2); }
+
+/* Sem link: texto curto e o botão; a lista e o botão de atualizar saem */
+.ag-config { display: none; flex: 1; flex-direction: column; justify-content: center; gap: calc(8 * var(--u)); }
+#palco.ag-sem-config .ag-config { display: flex; }
+#palco.ag-sem-config .ag-lista, #palco.ag-sem-config #ag-atualizar, #palco.ag-sem-config #ag-sair { display: none; }
+.ag-cfg-tit { font-size: calc(15 * var(--u)); font-weight: 600; line-height: calc(20 * var(--u)); }
+.ag-cfg-txt { font-size: calc(13.5 * var(--u)); line-height: calc(19 * var(--u)); color: var(--texto-2); }
+.ag-cfg-bt { display: flex; align-items: center; gap: calc(12 * var(--u)); margin-top: calc(2 * var(--u)); }
+.ag-cfg-erro { flex: 1; min-width: 0; font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u)); color: var(--laranja); }
+
+/* ---------- Widget de reunião (contexto do Início, coluna da direita) ---------- */
+.w-reuniao { justify-content: center; gap: calc(4 * var(--u)); }
+.ru-rot { display: flex; align-items: center; gap: calc(6 * var(--u)); height: calc(16 * var(--u)); font-size: calc(12 * var(--u)); font-weight: 600; letter-spacing: 0.01em; color: var(--texto-2); }
+.ru-rot .ic { width: calc(15 * var(--u)); height: calc(15 * var(--u)); stroke-width: 1.9; }
+.ru-tit { font-size: calc(15 * var(--u)); font-weight: 600; line-height: calc(20 * var(--u)); letter-spacing: -0.01em; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.ru-quando { display: flex; align-items: baseline; gap: calc(8 * var(--u)); min-width: 0; height: calc(18 * var(--u)); font-size: calc(13.5 * var(--u)); line-height: calc(18 * var(--u)); }
+.ru-quando b { flex: none; font-weight: 600; }
+.ru-quando b.agora { color: var(--verde); }
+.ru-quando span { min-width: 0; font-size: calc(12 * var(--u)); color: var(--texto-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ru-entrar {
+  align-self: flex-start; margin-top: calc(6 * var(--u));
+  height: calc(28 * var(--u)); padding: 0 calc(16 * var(--u));
+  display: grid; place-items: center;
+  border-radius: 999px; background: var(--texto); color: #000;
+  font-size: calc(13.5 * var(--u)); font-weight: 600; line-height: 1;
+  transition: background var(--t-btn) ease, scale 240ms var(--mola);
+}
+.ru-entrar:hover { background: #fff; }
+.ru-entrar:active { scale: 0.94; transition-duration: 60ms; }

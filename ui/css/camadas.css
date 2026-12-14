@@ -1,0 +1,70 @@
+/* Camadas de conteúdo: uma por estado, empilhadas no topo do #ilha; só a .on aparece.
+   Sem contain de propósito: contain (paint ou layout) faz o Blink alinhar a camada ao pixel e o conteúdo
+   pula até meio pixel físico; as escritas por passo já são só transform e texto. */
+.v {
+  position: absolute;
+  top: 0;
+  transform-origin: 50% 0;
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  scale: 0.96;
+  transition:
+    opacity var(--t-sai) ease,
+    scale var(--t-sai) ease,
+    visibility 0s linear var(--t-sai);
+}
+.v.on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  scale: 1;
+  transition:
+    opacity var(--t-entra) ease var(--t-atraso),
+    scale 300ms var(--mola-abre) var(--t-atraso),
+    visibility 0s;
+}
+
+/* Conteúdo dos estados abertos escala com --g */
+.v-inicio, .v-sistema, .v-prateleira, .v-notas, .v-agenda, .v-config { --u: var(--ug); }
+
+/* Cada camada tem o tamanho final do seu estado (centrada), para não refluir durante o morph.
+   O padding direito das pílulas reserva espaço para os pontos de privacidade (--np). */
+.v-inicio     { width: var(--w-inicio);     height: var(--h-inicio-c);   left: calc(50% - var(--w-inicio) / 2);     align-items: stretch; padding: calc(var(--ab) + 10 * var(--u)) calc(20 * var(--u)) calc(12 * var(--u)); }
+.v-compacta   { width: var(--w-compacta);   height: var(--h-compacta);   left: calc(50% - var(--w-compacta) / 2);   align-items: center; gap: calc(10 * var(--u)); padding: 0 calc(9 * var(--u) + var(--np) * 16 * var(--u)) 0 calc(5 * var(--u)); cursor: pointer; }
+.v-transiente { width: var(--w-transiente); height: var(--h-transiente); left: calc(50% - var(--w-transiente) / 2); align-items: center; gap: calc(12 * var(--u)); padding: 0 calc(20 * var(--u) + var(--np) * 12 * var(--u)) 0 calc(20 * var(--u)); }
+.v-timer      { width: var(--w-timer-c);    height: var(--h-timer);      left: calc(50% - var(--w-timer-c) / 2);    align-items: center; justify-content: space-between; gap: calc(8 * var(--u)); padding: 0 calc(12 * var(--u) + var(--np) * 16 * var(--u)) 0 calc(12 * var(--u)); }
+.v-sistema    { width: var(--w-sistema);    height: var(--h-sistema);    left: calc(50% - var(--w-sistema) / 2);    align-items: stretch; padding: calc(var(--ab) + 10 * var(--u)) calc(20 * var(--u)) calc(12 * var(--u)); }
+.v-claude     { width: var(--w-claude);     height: var(--h-compacta);   left: calc(50% - var(--w-claude) / 2);     align-items: center; gap: calc(10 * var(--u)); padding: 0 calc(12 * var(--u) + var(--np) * 16 * var(--u)) 0 calc(5 * var(--u)); }
+.v-prateleira, .v-notas, .v-agenda, .v-config { width: var(--w-aba); height: var(--h-aba); left: calc(50% - var(--w-aba) / 2); padding: calc(var(--ab) + 10 * var(--u)) calc(20 * var(--u)) calc(12 * var(--u)); }
+.v-notas { gap: calc(16 * var(--u)); }
+.v-config { gap: calc(36 * var(--u)); }
+.v-prateleira, .v-agenda { flex-direction: column; }
+.v-trabalha   { width: var(--w-claude);     height: var(--h-compacta);   left: calc(50% - var(--w-claude) / 2);     align-items: center; justify-content: space-between; gap: calc(10 * var(--u)); padding: 0 calc(12 * var(--u) + var(--np) * 16 * var(--u)) 0 calc(5 * var(--u)); }
+.v-momento    { width: var(--w-momento);    height: var(--h-compacta);   left: calc(50% - var(--w-momento) / 2);    align-items: center; gap: calc(10 * var(--u)); padding: 0 calc(14 * var(--u) + var(--np) * 16 * var(--u)) 0 calc(5 * var(--u)); cursor: pointer; }
+.v-alerta     { width: var(--w-alerta);     height: var(--h-alerta);     left: calc(50% - var(--w-alerta) / 2);     align-items: center; gap: calc(12 * var(--u)); padding: 0 calc(20 * var(--u) + var(--np) * 13 * var(--u)) 0 calc(10 * var(--u)); cursor: pointer; }
+
+#palco.aviso .v-transiente { width: var(--w-aviso); left: calc(50% - var(--w-aviso) / 2); }
+
+/* Troca direcional de aba (js/abas.js anima a entrada/saída com WAAPI, só transform/opacity):
+   durante a troca, as camadas e seus filhos não usam a entrada escalonada. */
+#palco.troca .v { scale: 1; transition: visibility 0s linear var(--t-sai); }
+#palco.troca .v.on { transition: visibility 0s; }
+#palco.troca .v > * { translate: 0 0; transition: none; }
+
+/* Entrada escalonada do conteúdo dos estados abertos: cada widget ou linha sobe 5 px, um pouco depois do
+   anterior. O fade é só o da camada (.v.on): opacidade também nos filhos dobrava as camadas de mistura
+   desenhadas a cada quadro da abertura, sem diferença perceptível. */
+.v-inicio > *, .v-sistema > *, .v-prateleira > *, .v-notas > *, .v-agenda > *, .v-config > * {
+  translate: 0 5px;
+  transition: translate var(--t-sai) ease;
+}
+.v-inicio.on > *, .v-sistema.on > *, .v-prateleira.on > *, .v-notas.on > *, .v-agenda.on > *, .v-config.on > * {
+  translate: 0 0;
+  transition: translate 280ms var(--mola-abre);
+}
+.v-inicio.on > .esq, .v-sistema.on > :nth-child(1) { transition-delay: calc(var(--t-atraso) + var(--t-escalona) * 0); }
+.v-inicio.on > .dir, .v-sistema.on > :nth-child(2) { transition-delay: calc(var(--t-atraso) + var(--t-escalona) * 2); }
+.v-prateleira.on > :nth-child(1), .v-notas.on > :nth-child(1), .v-agenda.on > :nth-child(1), .v-config.on > :nth-child(1) { transition-delay: var(--t-atraso); }
+.v-prateleira.on > :nth-child(2), .v-notas.on > :nth-child(2), .v-agenda.on > :nth-child(2), .v-config.on > :nth-child(2) { transition-delay: calc(var(--t-atraso) + var(--t-escalona) * 2); }

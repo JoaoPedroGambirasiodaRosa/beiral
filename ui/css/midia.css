@@ -1,0 +1,131 @@
+/* Mídia: capa, título, equalizador, tempo do timer, progresso e controles (ilha fechada e widget do Início) */
+
+/* ---------- Capa ---------- */
+.capa {
+  position: relative;
+  width: calc(20 * var(--u)); height: calc(20 * var(--u));
+  flex: none;
+  border-radius: calc(6 * var(--u));
+  overflow: hidden;
+  background: rgba(255,255,255,0.1);
+  display: grid;
+  place-items: center;
+  color: var(--texto-2);
+}
+.capa.grande { width: calc(64 * var(--u)); height: calc(64 * var(--u)); border-radius: calc(14 * var(--u)); }
+.capa[data-acao] { cursor: pointer; transition: scale var(--t-btn) var(--suave); }
+.capa[data-acao]:active { scale: 0.94; }
+.capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.capa .ic { width: calc(14 * var(--u)); height: calc(14 * var(--u)); stroke-width: 2; }
+.capa.grande .ic { width: calc(28 * var(--u)); height: calc(28 * var(--u)); stroke-width: 1.5; }
+/* Sem capa: nota musical no lugar da imagem */
+.capa.sem-capa img { display: none; }
+.capa:not(.sem-capa) .ic { display: none; }
+
+/* ---------- Título ---------- */
+.tit {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: calc(13.5 * var(--u));
+  font-weight: 600;
+  line-height: calc(18 * var(--u));
+  letter-spacing: -0.005em;
+}
+.tit > span { display: inline-block; }
+/* Título maior que o espaço: o fim esmaece (fechada fica parado; no widget de mídia rola uma vez) */
+.tit.rola {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent 100%);
+}
+/* Rola uma vez a cada abertura e para no começo: espera, vai até o fim, espera e volta. Sem laço: depois
+   disso o título não redesenha mais nada (--dur e --dx vêm do js/midia.js) */
+@keyframes rola {
+  0%, 20%  { transform: translateX(0); }
+  45%, 70% { transform: translateX(var(--dx)); }
+  100%     { transform: translateX(0); }
+}
+/* Só no widget de mídia aberto (quando o usuário está lendo) e com a ilha visível; reabrir rola de novo */
+#palco:not(.oculta) .v-inicio.on .w-midia .tit.rola > span {
+  animation: rola var(--dur, 8s) ease-in-out both;
+}
+
+/* Fechada (asas): o título ocupa o meio mas só aparece na espiada (troca de faixa) */
+.v-compacta .tit { opacity: 0; transition: opacity var(--t-sai) ease; }
+#palco.espiada .v-compacta .tit { opacity: 1; transition: opacity var(--t-entra) ease 120ms; }
+
+/* ---------- Equalizador (movido pelo js/eq.js em passos discretos, sem transição) ----------
+   Cada passo só muda o transform das barras: a área redesenhada já é só a caixinha delas. */
+.eq { display: flex; align-items: center; gap: calc(3 * var(--u)); height: calc(14 * var(--u)); flex: none; }
+.eq b {
+  width: calc(3 * var(--u)); height: calc(14 * var(--u));
+  border-radius: calc(1.5 * var(--u));
+  background: var(--tom);
+  transform: scaleY(0.24);
+}
+
+/* ---------- Widget de mídia: capa + textos ---------- */
+.linha1 { position: relative; display: flex; align-items: stretch; gap: calc(12 * var(--u)); height: calc(64 * var(--u)); }
+/* Brilho muito discreto atrás da capa (estático; só quando a capa deu uma cor) */
+.linha1::before {
+  content: "";
+  position: absolute;
+  left: calc(-34 * var(--u)); top: calc(-34 * var(--u));
+  width: calc(132 * var(--u)); height: calc(132 * var(--u));
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--tom) 25%, transparent), transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+#palco.com-tom .linha1::before { opacity: 1; }
+/* Equalizador na linha do título (centro do título = 14 unidades do topo da capa), na borda direita da grade */
+.linha1 .eq { align-self: flex-start; margin-top: calc(7 * var(--u)); }
+.txt {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; justify-content: center; gap: calc(2 * var(--u));
+}
+.txt .titulo { flex: none; font-size: calc(15 * var(--u)); font-weight: 600; line-height: calc(20 * var(--u)); letter-spacing: -0.01em; }
+.artista { font-size: calc(13.5 * var(--u)); line-height: calc(18 * var(--u)); color: var(--texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta { display: flex; align-items: center; height: calc(16 * var(--u)); margin-top: calc(4 * var(--u)); font-size: calc(12 * var(--u)); font-weight: 500; color: var(--texto-3); letter-spacing: 0.01em; }
+.meta #e-app { display: flex; align-items: center; gap: calc(6 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta #e-app:empty { display: none; }
+.meta #e-app::before { content: ""; width: calc(6 * var(--u)); height: calc(6 * var(--u)); border-radius: 50%; background: var(--tom); flex: none; }
+
+/* ---------- Progresso (some sem duração) ---------- */
+.prog { display: flex; align-items: center; gap: calc(12 * var(--u)); height: calc(14 * var(--u)); margin-top: calc(8 * var(--u)); font-size: calc(12 * var(--u)); line-height: calc(14 * var(--u)); color: var(--texto-2); }
+.prog span { width: calc(32 * var(--u)); }
+.prog span:last-child { text-align: right; }
+#palco.sem-dur .prog { display: none; }
+.pb { flex: 1; align-self: stretch; position: relative; touch-action: none; }
+.trilho {
+  position: absolute; left: 0; right: 0; top: 50%;
+  height: calc(4 * var(--u)); margin-top: calc(-2 * var(--u));
+  border-radius: 999px; background: var(--trilho); overflow: hidden;
+  transition: transform 120ms ease;
+}
+/* Só interativa quando o player aceita mudar a posição */
+#palco.pode-buscar .pb { cursor: pointer; }
+#palco.pode-buscar .pb:hover .trilho, #palco.pode-buscar .pb.arrasta .trilho { transform: scaleY(1.75); }
+.trilho i { display: block; width: 100%; height: 100%; background: var(--tom); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* ---------- Controles ---------- */
+.ctrl { display: flex; align-items: center; justify-content: space-between; margin-top: calc(2 * var(--u)); height: calc(40 * var(--u)); }
+#palco.sem-dur .ctrl { margin-top: calc(8 * var(--u)); }
+/* Borda esquerda do ícone ⏮ = borda esquerda da capa (botão 36 + ícone 20 com folga interna do glifo => recuo de ~12) */
+.bt { display: flex; align-items: center; gap: calc(8 * var(--u)); margin-left: calc(-11 * var(--u)); }
+.bt button {
+  display: grid; place-items: center;
+  width: calc(36 * var(--u)); height: calc(36 * var(--u));
+  border-radius: 50%;
+  color: var(--texto);
+  transition: background var(--t-btn) ease, scale var(--t-btn) var(--suave);
+}
+.bt button:hover { background: var(--f-hover); }
+.bt button:active { scale: 0.94; background: var(--f-ativo); }
+.bt .play { width: calc(40 * var(--u)); height: calc(40 * var(--u)); background: var(--ficha); }
+.bt .play:hover { background: var(--ficha-hover); }
+.bt .play .ic { width: calc(22 * var(--u)); height: calc(22 * var(--u)); grid-area: 1 / 1; transition: opacity 180ms ease, scale 260ms var(--mola); }
+/* play <-> pause: dois ícones empilhados que se cruzam (opacity + scale, só na mudança) */
+.bt .play .i-pa, #palco.tocando .play .i-pl { opacity: 0; scale: 0.6; }
+#palco.tocando .play .i-pa { opacity: 1; scale: 1; }

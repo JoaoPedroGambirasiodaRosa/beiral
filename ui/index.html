@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=700,height=232,initial-scale=1">
+<title>Beiral</title>
+<!-- Estilos por assunto; a ordem importa (movimento.css por último sobrepõe as transições) -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ilha.css">
+<link rel="stylesheet" href="css/camadas.css">
+<link rel="stylesheet" href="css/inicio.css">
+<link rel="stylesheet" href="css/relogio.css">
+<link rel="stylesheet" href="css/midia.css">
+<link rel="stylesheet" href="css/volume.css">
+<link rel="stylesheet" href="css/transiente.css">
+<link rel="stylesheet" href="css/timer.css">
+<link rel="stylesheet" href="css/alerta.css">
+<link rel="stylesheet" href="css/abas.css">
+<link rel="stylesheet" href="css/sistema.css">
+<link rel="stylesheet" href="css/audio-disp.css">
+<link rel="stylesheet" href="css/perifericos.css">
+<link rel="stylesheet" href="css/claude.css">
+<link rel="stylesheet" href="css/sessoes.css">
+<link rel="stylesheet" href="css/momento.css">
+<link rel="stylesheet" href="css/prateleira.css">
+<link rel="stylesheet" href="css/notas.css">
+<link rel="stylesheet" href="css/agenda.css">
+<link rel="stylesheet" href="css/config.css">
+<link rel="stylesheet" href="css/privacidade.css">
+<link rel="stylesheet" href="css/movimento.css">
+</head>
+<body>
+
+<!-- Ícones: traço fino e arredondado, grade 24x24 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="alto" fill="currentColor" stroke-width="1.2" d="M4 9.6h2.6l4.3-3.5a.6.6 0 0 1 1 .47v10.86a.6.6 0 0 1-1 .47L6.6 14.4H4a1 1 0 0 1-1-1v-2.8a1 1 0 0 1 1-1z"/>
+  </defs>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1.6" d="M8.2 5.8v12.4a.8.8 0 0 0 1.2.68l10.1-6.2a.8.8 0 0 0 0-1.36L9.4 5.12a.8.8 0 0 0-1.2.68z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect fill="currentColor" stroke-width="1.2" x="6.6" y="5.2" width="3.7" height="13.6" rx="1.5"/><rect fill="currentColor" stroke-width="1.2" x="13.7" y="5.2" width="3.7" height="13.6" rx="1.5"/></symbol>
+  <symbol id="i-anterior" viewBox="0 0 24 24"><rect fill="currentColor" stroke-width="1.2" x="4.8" y="5.6" width="2.4" height="12.8" rx="1.2"/><path fill="currentColor" stroke-width="1.5" d="M19 6.5v11a.7.7 0 0 1-1.1.58l-8.1-5.5a.7.7 0 0 1 0-1.16l8.1-5.5A.7.7 0 0 1 19 6.5z"/></symbol>
+  <symbol id="i-proxima" viewBox="0 0 24 24"><rect fill="currentColor" stroke-width="1.2" x="16.8" y="5.6" width="2.4" height="12.8" rx="1.2"/><path fill="currentColor" stroke-width="1.5" d="M5 6.5v11a.7.7 0 0 0 1.1.58l8.1-5.5a.7.7 0 0 0 0-1.16l-8.1-5.5A.7.7 0 0 0 5 6.5z"/></symbol>
+
+  <symbol id="i-vol-0" viewBox="0 0 24 24"><use href="#alto"/></symbol>
+  <symbol id="i-vol-1" viewBox="0 0 24 24"><use href="#alto"/><path d="M15.4 9.7a3.5 3.5 0 0 1 0 4.6"/></symbol>
+  <symbol id="i-vol-2" viewBox="0 0 24 24"><use href="#alto"/><path d="M15.4 9.7a3.5 3.5 0 0 1 0 4.6M17.9 7.5a6.8 6.8 0 0 1 0 9"/></symbol>
+  <symbol id="i-vol-3" viewBox="0 0 24 24"><use href="#alto"/><path d="M15.4 9.7a3.5 3.5 0 0 1 0 4.6M17.9 7.5a6.8 6.8 0 0 1 0 9M20.3 5.4a10 10 0 0 1 0 13.2"/></symbol>
+  <symbol id="i-vol-mudo" viewBox="0 0 24 24"><use href="#alto"/><path d="M15.6 9.8l5 4.4M20.6 9.8l-5 4.4"/></symbol>
+
+  <symbol id="i-brilho" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3.4v2M12 18.6v2M3.4 12h2M18.6 12h2M5.9 5.9l1.4 1.4M16.7 16.7l1.4 1.4M18.1 5.9l-1.4 1.4M7.3 16.7l-1.4 1.4"/></symbol>
+
+  <symbol id="i-bat-0" viewBox="0 0 24 24"><rect x="2.5" y="7" width="16.5" height="10" rx="2.8"/><path d="M21.4 10.4v3.2"/><rect fill="currentColor" stroke="none" x="4.8" y="9.3" width="1.8" height="5.4" rx=".9"/></symbol>
+  <symbol id="i-bat-1" viewBox="0 0 24 24"><rect x="2.5" y="7" width="16.5" height="10" rx="2.8"/><path d="M21.4 10.4v3.2"/><rect fill="currentColor" stroke="none" x="4.8" y="9.3" width="4.2" height="5.4" rx="1"/></symbol>
+  <symbol id="i-bat-2" viewBox="0 0 24 24"><rect x="2.5" y="7" width="16.5" height="10" rx="2.8"/><path d="M21.4 10.4v3.2"/><rect fill="currentColor" stroke="none" x="4.8" y="9.3" width="7.6" height="5.4" rx="1"/></symbol>
+  <symbol id="i-bat-3" viewBox="0 0 24 24"><rect x="2.5" y="7" width="16.5" height="10" rx="2.8"/><path d="M21.4 10.4v3.2"/><rect fill="currentColor" stroke="none" x="4.8" y="9.3" width="11.9" height="5.4" rx="1"/></symbol>
+  <symbol id="i-bat-raio" viewBox="0 0 24 24"><rect x="2.5" y="7" width="16.5" height="10" rx="2.8"/><path d="M21.4 10.4v3.2"/><path fill="currentColor" stroke-width="1" d="M11.9 8.9l-3.3 3.5a.3.3 0 0 0 .22.5h1.9l-.6 2.6a.2.2 0 0 0 .36.17l3.3-3.6a.3.3 0 0 0-.22-.5h-1.9l.62-2.5a.2.2 0 0 0-.38-.17z"/></symbol>
+
+  <symbol id="i-timer" viewBox="0 0 24 24"><path d="M7 3.6h10M7 20.4h10M8 3.6c0 4.2 2.6 5.6 4 8.4 1.4-2.8 4-4.2 4-8.4M8 20.4c0-4.2 2.6-5.6 4-8.4 1.4 2.8 4 4.2 4 8.4"/></symbol>
+  <symbol id="i-cron" viewBox="0 0 24 24"><circle cx="12" cy="13.6" r="7.4"/><path d="M12 13.6V9.6M10 3h4M12 3v3.2M18.2 7l1.3-1.3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect fill="currentColor" stroke-width="1.2" x="7" y="7" width="10" height="10" rx="2.6"/></symbol>
+  <symbol id="i-caps" viewBox="0 0 24 24"><path d="M12 4.2l7 7.6h-4.2v4.2H9.2v-4.2H5z"/><path d="M9.2 19.8h5.6"/></symbol>
+  <symbol id="i-aviao" viewBox="0 0 24 24"><path d="M21 14l-8-4.8V4.6a1.8 1.8 0 0 0-3.6 0v4.6L2 14v1.7l7.4-2.1v3.7l-2.1 1.5v1.4l4.7-1 4.7 1v-1.4l-2.1-1.5v-3.7l7.4 2.1z" transform="translate(0.2 0)"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.8 9.4a13.2 13.2 0 0 1 18.4 0M5.8 12.7a8.9 8.9 0 0 1 12.4 0M8.9 15.9a4.5 4.5 0 0 1 6.2 0"/><circle cx="12" cy="19.2" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-cabo" viewBox="0 0 24 24"><path d="M5 5.5h14v8.2a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM9 15.7v3.8M15 15.7v3.8M8 19.5h8M9.2 9v2M12 9v2M14.8 9v2"/></symbol>
+  <symbol id="i-sem-rede" viewBox="0 0 24 24"><path d="M2.8 9.4a13.2 13.2 0 0 1 18.4 0M5.8 12.7a8.9 8.9 0 0 1 12.4 0M8.9 15.9a4.5 4.5 0 0 1 6.2 0"/><circle cx="12" cy="19.2" r=".9" fill="currentColor"/><path d="M4.2 3.8l15.6 16.4"/></symbol>
+
+  <symbol id="i-camera" viewBox="0 0 24 24"><rect x="2.8" y="6.6" width="12.8" height="10.8" rx="3"/><path d="M15.6 10.9l4.2-2.5a.7.7 0 0 1 1.1.6v6a.7.7 0 0 1-1.1.6l-4.2-2.5z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.4" width="6" height="11" rx="3"/><path d="M5.8 11.4a6.2 6.2 0 0 0 12.4 0M12 17.6v3M9 20.6h6"/></symbol>
+  <symbol id="i-sistema" viewBox="0 0 24 24"><path d="M4.5 7.5h8.2M17.3 7.5h2.2M4.5 16.5h2.2M11.3 16.5h8.2"/><circle cx="15" cy="7.5" r="2.3"/><circle cx="9" cy="16.5" r="2.3"/></symbol>
+  <symbol id="i-inicio" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 24 24"><path d="M9.2 17.4V7l8.6-1.8v10.2"/><circle cx="7" cy="17.6" r="2.2"/><circle cx="15.6" cy="15.6" r="2.2"/></symbol>
+  <symbol id="i-bandeja" viewBox="0 0 24 24"><path d="M3.8 13.5l2.4-6.6a1.6 1.6 0 0 1 1.5-1h8.6a1.6 1.6 0 0 1 1.5 1l2.4 6.6v4a2 2 0 0 1-2 2H5.8a2 2 0 0 1-2-2z"/><path d="M3.8 13.5h4.6a1 1 0 0 1 1 .8 2.7 2.7 0 0 0 5.2 0 1 1 0 0 1 1-.8h4.6"/></symbol>
+  <symbol id="i-notas" viewBox="0 0 24 24"><rect x="5" y="3.8" width="14" height="16.4" rx="3"/><path d="M8.8 9h6.4M8.8 12.6h6.4M8.8 16.2h3.6"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24"><rect x="4" y="5.6" width="16" height="14.4" rx="3"/><path d="M4 10.2h16M8.4 3.6v3.6M15.6 3.6v3.6"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="14.4" rx="3.2"/><path d="M7.6 10l2.8 2.2-2.8 2.2M12.6 14.6h3.8"/></symbol>
+  <symbol id="i-pasta" viewBox="0 0 24 24"><path d="M3.6 8a2 2 0 0 1 2-2h3.6l2 2.2h7.2a2 2 0 0 1 2 2v6.2a2 2 0 0 1-2 2H5.6a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-arquivo" viewBox="0 0 24 24"><path d="M7 3.6h6.4L18 8.2v10.2a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5.6a2 2 0 0 1 2-2z"/><path d="M13.2 3.8v4.6h4.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-atualizar" viewBox="0 0 24 24"><path d="M19.2 12a7.2 7.2 0 1 1-2.2-5.2"/><path d="M19.2 4.6v3.8h-3.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M6.4 12.6l3.8 3.8 7.4-8"/></symbol>
+  <symbol id="i-mic-off" viewBox="0 0 24 24"><rect x="9" y="3.4" width="6" height="11" rx="3"/><path d="M5.8 11.4a6.2 6.2 0 0 0 12.4 0M12 17.6v3M9 20.6h6"/><path d="M4.2 3.8l15.6 16.4"/></symbol>
+  <symbol id="i-fone" viewBox="0 0 24 24"><path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3"/><rect x="3.4" y="14.2" width="3.8" height="6" rx="1.6"/><rect x="16.8" y="14.2" width="3.8" height="6" rx="1.6"/></symbol>
+  <symbol id="i-controle" viewBox="0 0 24 24"><path d="M7.2 8h9.6a4.2 4.2 0 0 1 4.1 3.3l.8 4.2a2.4 2.4 0 0 1-4.2 2l-1.7-2.3H8.2l-1.7 2.3a2.4 2.4 0 0 1-4.2-2l.8-4.2A4.2 4.2 0 0 1 7.2 8z"/><path d="M8 10.8v3M6.5 12.3h3M15.6 11.6h.01M17.8 13.4h.01"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6.6" y="3.4" width="10.8" height="17.2" rx="5.4"/><path d="M12 7.4v3.4"/></symbol>
+  <symbol id="i-teclado" viewBox="0 0 24 24"><rect x="2.8" y="6.4" width="18.4" height="11.2" rx="2.6"/><path d="M6.6 10.2h.01M10 10.2h.01M13.4 10.2h.01M16.8 10.2h.01M7.6 14h8.8"/></symbol>
+  <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="M7 7.6l10 8.8-5 4.2V3.4l5 4.2-10 8.8"/></symbol>
+  <symbol id="i-captura" viewBox="0 0 24 24"><rect x="3.6" y="5" width="16.8" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17.4l4.2-4 3.2 2.8 3-2.6 4.4 3.8"/></symbol>
+  <symbol id="i-config" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.6v2.6M12 17.8v2.6M3.6 12h2.6M17.8 12h2.6M6.06 6.06l1.84 1.84M16.1 16.1l1.84 1.84M6.06 17.94l1.84-1.84M16.1 7.9l1.84-1.84"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.4 10.6L12 15.2l4.6-4.6M5 19.6h14"/></symbol>
+</svg>
+
+<div id="palco" data-estado="ociosa">
+  <div id="zona">
+    <div id="ilha">
+
+      <!-- Início: widgets montados pelo contexto (js/inicio.js põe .esq/.dir em até dois) -->
+      <div class="v v-inicio">
+        <div class="w w-midia">
+          <div class="linha1">
+            <div class="capa grande sem-capa" data-acao="player" title="Abrir o player"><img alt=""><svg class="ic"><use href="#i-nota"/></svg></div>
+            <div class="txt">
+              <div class="tit titulo"><span id="e-titulo"></span></div>
+              <div class="artista" id="e-artista"></div>
+              <div class="meta"><span id="e-app"></span></div>
+            </div>
+            <i class="eq"><b></b><b></b><b></b><b></b></i>
+          </div>
+          <div class="prog">
+            <span id="t-pos">0:00</span>
+            <div class="pb" id="pb"><div class="trilho"><i id="p-fill"></i></div></div>
+            <span id="t-dur">0:00</span>
+          </div>
+          <div class="ctrl">
+            <div class="bt">
+              <button data-acao="ant" aria-label="Anterior"><svg class="ic"><use href="#i-anterior"/></svg></button>
+              <button data-acao="tocar" class="play" aria-label="Tocar ou pausar"><svg class="ic i-pl"><use href="#i-play"/></svg><svg class="ic i-pa"><use href="#i-pause"/></svg></button>
+              <button data-acao="prox" aria-label="Próxima"><svg class="ic"><use href="#i-proxima"/></svg></button>
+            </div>
+            <div class="vol" data-dono="midia"><button class="vb" data-acao="mudo" aria-label="Alternar mudo"><svg class="ic"><use href="#i-vol-2"/></svg></button><div class="vs" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="vf"></i><i class="vt"></i></div></div>
+          </div>
+        </div>
+        <div class="w w-relogio">
+          <div class="relrow"><span id="relogio-hora"></span><div class="data"><b id="relogio-dia"></b><span id="relogio-data"></span></div></div>
+          <div class="tmrow">
+            <button data-acao="tmr-ini" data-min="1" aria-label="Timer de 1 minuto">1</button>
+            <button data-acao="tmr-ini" data-min="5" aria-label="Timer de 5 minutos">5</button>
+            <button data-acao="tmr-ini" data-min="10" aria-label="Timer de 10 minutos">10</button>
+            <button data-acao="tmr-ini" data-min="25" aria-label="Timer de 25 minutos">25</button>
+            <span class="un">min</span>
+            <button class="cron" data-acao="cron" aria-label="Cronômetro"><svg class="ic"><use href="#i-cron"/></svg><span>Cronômetro</span></button>
+          </div>
+        </div>
+        <div class="w w-claude">
+          <div class="cl-topo">
+            <span class="cl-rot"><svg class="ic"><use href="#i-terminal"/></svg><span id="cl-rot"></span></span>
+            <span class="cl-ferr" id="cl-ferr"></span>
+          </div>
+          <div class="cl-cmd" id="cl-cmd"></div>
+          <div class="cl-base">
+            <span class="cl-fila" id="cl-fila"></span>
+            <div class="cl-bts">
+              <button class="b cl-bt terminal" data-acao="cl-terminal">No terminal</button>
+              <button class="b cl-bt negar" data-acao="cl-negar">Negar</button>
+              <button class="b cl-bt permitir" data-acao="cl-permitir">Permitir</button>
+            </div>
+          </div>
+        </div>
+        <div class="w w-reuniao">
+          <div class="ru-rot"><svg class="ic"><use href="#i-agenda"/></svg><span id="ru-rot"></span></div>
+          <div class="ru-tit" id="ru-tit"></div>
+          <div class="ru-quando"><b id="ru-quando"></b><span id="ru-local"></span></div>
+          <button class="b ru-entrar" id="ru-entrar" data-acao="ag-entrar">Entrar</button>
+        </div>
+        <div class="w w-tarefas">
+          <div class="ta-rot"><svg class="ic"><use href="#i-check"/></svg><span>Tarefas</span><span class="ta-mais" id="ta-mais"></span></div>
+          <div class="ta-lista" id="ta-lista"></div>
+        </div>
+        <div class="w w-sessoes" id="ss-lista" aria-label="Sessões do Claude Code"></div>
+        <div class="w w-timer">
+          <div class="tx-info">
+            <div class="tx-rot"><svg class="ic"><use class="tc-ic" href="#i-timer"/></svg><span id="tx-rot"></span></div>
+            <div class="tx-tempo" id="tx-tempo"></div>
+          </div>
+          <div class="tx-bt">
+            <button class="pausa" data-acao="tmr-pausa" aria-label="Pausar ou retomar"><svg class="ic"><use id="tx-pausa" href="#i-pause"/></svg></button>
+            <button class="mais" data-acao="tmr-mais">+1 min</button>
+            <button data-acao="tmr-parar" aria-label="Parar"><svg class="ic"><use href="#i-stop"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="v v-compacta" data-acao="tocar">
+        <div class="capa sem-capa" data-acao="player" title="Abrir o player"><img alt=""><svg class="ic"><use href="#i-nota"/></svg></div>
+        <div class="tit"><span id="c-titulo"></span></div>
+        <i class="eq"><b></b><b></b><b></b><b></b></i>
+      </div>
+
+      <div class="v v-transiente">
+        <svg class="ic"><use id="tr-icone" href="#i-vol-2"/></svg>
+        <div class="barra"><i id="tr-fill"></i></div>
+        <span class="pct" id="tr-pct"></span>
+        <span class="tr-txt" id="tr-txt"></span>
+      </div>
+
+      <div class="v v-timer">
+        <svg class="ic"><use class="tc-ic" href="#i-timer"/></svg>
+        <span class="tp-txt" id="tp-txt"></span>
+      </div>
+
+      <div class="v v-sistema">
+        <div class="sis-esq">
+          <div class="sis-cartoes">
+            <div class="sc" id="sc-rede"><span class="sc-ic"><svg class="ic"><use id="sc-rede-ic" href="#i-wifi"/></svg></span><div class="sc-txt"><span id="sc-rede-rot">Rede</span><b id="sc-rede-val"></b></div></div>
+            <div class="sc" id="sc-en"><span class="sc-ic"><svg class="ic"><use id="sc-en-ic" href="#i-bat-3"/></svg></span><div class="sc-txt"><span id="sc-en-rot">Bateria</span><b id="sc-en-val"></b></div></div>
+          </div>
+          <div class="sis-chips">
+            <span class="chip cam" id="ch-cam"><svg class="ic"><use href="#i-camera"/></svg><span id="ch-cam-t">Câmera</span></span>
+            <span class="chip mic" id="ch-mic"><svg class="ic"><use href="#i-mic"/></svg><span id="ch-mic-t">Mic</span></span>
+            <span class="chip" id="ch-caps"><svg class="ic"><use href="#i-caps"/></svg><span>Caps</span></span>
+            <span class="chip" id="ch-aviao"><svg class="ic"><use href="#i-aviao"/></svg><span>Avião</span></span>
+          </div>
+          <div class="sis-perifs fora" id="pf-fichas" aria-label="Periféricos"></div>
+          <div class="vol" data-dono="geral"><button class="vb" data-acao="mudo" aria-label="Alternar mudo"><svg class="ic"><use href="#i-vol-2"/></svg></button><div class="vs" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="vf"></i><i class="vt"></i></div></div>
+        </div>
+        <div class="sis-dir">
+          <div class="sd-topo">
+            <span class="sd-rot">Saída</span>
+            <button class="b sd-mic fora" id="sd-mic" data-acao="mic-mudo" aria-label="Microfone do sistema" aria-pressed="false"><svg class="ic"><use id="sd-mic-ic" href="#i-mic"/></svg><span id="sd-mic-t">Mic ativo</span></button>
+          </div>
+          <div class="sd-lista" id="sd-lista" role="listbox" aria-label="Saída de áudio"></div>
+        </div>
+      </div>
+
+      <div class="v v-claude">
+        <span class="cl-ic"><svg class="ic"><use href="#i-terminal"/></svg></span>
+        <span class="cl-msg">Claude Code pede permissão</span>
+        <span class="cl-n" id="cl-n"></span>
+      </div>
+
+      <div class="v v-trabalha" aria-label="Claude Code trabalhando">
+        <span class="tb-ic"><svg class="ic"><use href="#i-terminal"/></svg></span>
+        <span class="tb-t" id="tb-t"></span>
+      </div>
+
+      <div class="v v-momento" data-acao="momento">
+        <span class="mo-ic"><svg class="ic"><use id="mo-uso" href="#i-check"/></svg><img id="mo-img" alt=""></span>
+        <span class="mo-txt"><b id="mo-tit"></b><span id="mo-det"></span></span>
+      </div>
+
+      <div class="v v-prateleira">
+        <div class="cab-acoes"><span class="cab-info" id="pr-cont"></span><button class="b bm" id="pr-limpar" data-acao="pr-limpar">Limpar</button></div>
+        <div class="pr-area rolavel" id="pr-area">
+          <div class="pr-vazia"><svg class="ic"><use href="#i-bandeja"/></svg><span>Solte arquivos na bandeja</span></div>
+          <div class="pr-grade" id="pr-grade"></div>
+        </div>
+      </div>
+
+      <div class="v v-notas">
+        <div class="nt-col nt-texto"><textarea class="rolavel" id="nt-area" data-teclado spellcheck="false" placeholder="Anotações livres"></textarea></div>
+        <div class="nt-col nt-tarefas">
+          <div class="nt-lista rolavel" id="nt-lista"></div>
+          <input id="nt-nova" data-teclado type="text" maxlength="200" spellcheck="false" autocomplete="off" placeholder="Nova tarefa">
+        </div>
+      </div>
+
+      <div class="v v-agenda">
+        <div class="cab-acoes"><button class="b bm" id="ag-sair" data-acao="ag-sair" title="Desconectar agenda" aria-label="Desconectar agenda"></button><button class="b bm-ic" id="ag-atualizar" data-acao="ag-atualizar" aria-label="Atualizar agenda"><svg class="ic"><use href="#i-atualizar"/></svg></button></div>
+        <div class="ag-lista rolavel" id="ag-lista"></div>
+        <div class="ag-config" id="ag-config">
+          <div class="ag-cfg-tit">Conecte sua agenda</div>
+          <div class="ag-cfg-txt">Google Agenda: Configurações, sua agenda, "Endereço secreto no formato iCal". Outlook: Publicar calendário, link ICS. Copie o link e toque em Colar link.</div>
+          <div class="ag-cfg-bt"><button class="b bm-cheio" id="ag-colar" data-acao="ag-colar">Colar link</button><span class="ag-cfg-erro" id="ag-cfg-erro"></span></div>
+        </div>
+      </div>
+
+      <div class="v v-config">
+        <div class="cf-col">
+          <button class="b cf-linha" role="switch" data-acao="cf-opcao" data-opcao="capturas"><span>Guardar prints na bandeja</span><i class="cf-chave"></i></button>
+          <button class="b cf-linha" role="switch" data-acao="cf-opcao" data-opcao="downloads"><span>Guardar downloads na bandeja</span><i class="cf-chave"></i></button>
+          <button class="b cf-linha" role="switch" data-acao="cf-opcao" data-opcao="claude"><span>Claude Code</span><i class="cf-chave"></i></button>
+          <button class="b cf-linha" role="switch" data-acao="cf-opcao" data-opcao="perifericos"><span>Periféricos Bluetooth</span><i class="cf-chave"></i></button>
+          <button class="b cf-linha" role="switch" data-acao="cf-opcao" data-opcao="avisos"><span>Avisos de rede e Caps Lock</span><i class="cf-chave"></i></button>
+        </div>
+        <div class="cf-col">
+          <button class="b cf-linha" role="switch" data-acao="cf-opcao" data-opcao="iniciarComWindows"><span>Iniciar com o Windows</span><i class="cf-chave"></i></button>
+          <div class="cf-linha"><span>Idioma</span><div class="cf-seg" role="radiogroup" aria-label="Idioma">
+            <button class="b" role="radio" data-acao="cf-idioma" data-idioma="auto">Automático</button>
+            <button class="b" role="radio" data-acao="cf-idioma" data-idioma="pt" aria-label="Português">PT</button>
+            <button class="b" role="radio" data-acao="cf-idioma" data-idioma="en" aria-label="English">EN</button>
+          </div></div>
+          <button class="b cf-linha" role="switch" data-acao="cf-opcao" data-opcao="notas"><span>Aba Notas</span><i class="cf-chave"></i></button>
+          <button class="b cf-linha" role="switch" data-acao="cf-opcao" data-opcao="agenda"><span>Aba Agenda</span><i class="cf-chave"></i></button>
+          <button class="b cf-linha" role="switch" data-acao="cf-opcao" data-opcao="atualizacoes"><span>Avisar versão nova</span><i class="cf-chave"></i></button>
+        </div>
+        <div class="cab-acoes"><span class="cab-info" id="cf-versao"></span><button class="b bm-cheio peq fora" id="cf-baixar" data-acao="cf-baixar"></button></div>
+      </div>
+
+      <div class="v v-alerta" data-acao="alerta">
+        <span class="al-ic"><svg class="ic"><use id="al-icone" href="#i-bat-0"/></svg></span>
+        <div class="al-txt"><b id="al-tit"></b><span id="al-det"></span></div>
+      </div>
+
+      <!-- Abas da ilha aberta: só as que têm conteúdo aparecem -->
+      <nav class="abas" aria-label="Abas">
+        <i class="ind"></i>
+        <button data-acao="aba" data-aba="inicio" aria-label="Início"><svg class="ic"><use href="#i-inicio"/></svg></button>
+        <button data-acao="aba" data-aba="prateleira" aria-label="Bandeja"><svg class="ic"><use href="#i-bandeja"/></svg><i class="selo" id="selo-prat"></i></button>
+        <button data-acao="aba" data-aba="notas" aria-label="Notas"><svg class="ic"><use href="#i-notas"/></svg><i class="ponto-aba" id="selo-notas"></i></button>
+        <button data-acao="aba" data-aba="agenda" aria-label="Agenda"><svg class="ic"><use href="#i-agenda"/></svg></button>
+        <button data-acao="aba" data-aba="sistema" aria-label="Sistema"><svg class="ic"><use href="#i-sistema"/></svg></button>
+        <button data-acao="aba" data-aba="config" aria-label="Configurações"><svg class="ic"><use href="#i-config"/></svg></button>
+      </nav>
+
+      <div class="priv">
+        <i class="ponto x x-tmr"></i>
+        <i class="ponto x x-mid"></i>
+        <i class="ponto x x-cld"></i>
+        <i class="ponto cam"><svg class="ic"><use href="#i-camera"/></svg></i>
+        <i class="ponto mic"><svg class="ic"><use href="#i-mic"/></svg></i>
+        <i class="ponto mud"><svg class="ic"><use href="#i-mic-off"/></svg></i>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

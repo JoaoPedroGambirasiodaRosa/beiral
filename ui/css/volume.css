@@ -1,0 +1,47 @@
+/* Volume compacto: ícone por nível (mudo ao clicar) + slider fino e neutro (abas Mídia e Sistema) */
+.vol { display: flex; align-items: center; gap: calc(4 * var(--u)); height: calc(24 * var(--u)); color: var(--texto-2); }
+.vb {
+  display: grid; place-items: center;
+  width: calc(24 * var(--u)); height: calc(24 * var(--u));
+  flex: none;
+  border-radius: 50%;
+  color: var(--texto-2);
+  transition: background var(--t-btn) ease, color var(--t-btn) ease, scale var(--t-btn) var(--suave);
+}
+.vb:hover { background: var(--f-hover); color: var(--texto); }
+.vb:active { scale: 0.94; background: var(--f-ativo); }
+.vb .ic { width: calc(17 * var(--u)); height: calc(17 * var(--u)); stroke-width: 1.6; }
+/* --p = nível 0–100, escrito pelo js/volume.js */
+.vs {
+  --p: 0;
+  position: relative;
+  width: calc(100 * var(--u));
+  flex: none;
+  height: calc(24 * var(--u));
+  cursor: pointer;
+  touch-action: none;
+}
+.vs::before, .vf {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  height: calc(4 * var(--u));
+  margin-top: calc(-2 * var(--u));
+  border-radius: 999px;
+}
+.vs::before { right: 0; background: var(--trilho); }
+.vf { width: calc(var(--p) * 1%); background: rgba(255,255,255,0.85); transition: opacity 160ms ease; }
+.vt {
+  position: absolute;
+  top: 50%; left: calc(var(--p) * 1%);
+  width: calc(12 * var(--u)); height: calc(12 * var(--u));
+  margin: calc(-6 * var(--u)) 0 0 calc(-6 * var(--u));
+  border-radius: 50%;
+  background: #fff;
+  scale: 0;
+  transition: scale var(--t-btn) var(--mola);
+}
+.vs:hover .vt, .vs.arrasta .vt { scale: 1; }
+.vol.mudo .vf { opacity: 0.35; }
+/* Volume do app que está tocando: o preenchimento usa a cor da capa (discreto, sem rótulo extra) */
+.vol.app .vf { background: var(--tom); }

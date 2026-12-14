@@ -1,0 +1,27 @@
+/* Início: até dois widgets lado a lado (js/inicio.js põe .esq e .dir). O principal (.esq) ocupa o
+   espaço que sobra; o de contexto (.dir) tem largura fixa, separado por um fio. Os demais ficam fora.
+   Duas colunas: 20 + esq (331) + 16 + 1 + 16 + dir (196) + 20 = 600 unidades. */
+.w { display: none; flex-direction: column; min-width: 0; }
+.w.esq { display: flex; order: 0; flex: 1 1 0; }
+.w.dir {
+  display: flex; order: 2; flex: none;
+  width: calc(196 * var(--u));
+  margin-left: calc(16 * var(--u));
+  padding-left: calc(16 * var(--u));
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Relógio ---------- */
+/* Principal: hora e data num eixo central, atalhos de timer logo abaixo, tudo no meio da área */
+.w-relogio { justify-content: center; align-items: center; gap: calc(10 * var(--u)); }
+/* Contexto (coluna estreita): hora em cima, dia e data embaixo, atalhos compactos sem rótulos */
+.w-relogio.dir { justify-content: flex-start; align-items: flex-start; gap: calc(8 * var(--u)); }
+.w-relogio.dir .relrow { flex-direction: column; align-items: flex-start; gap: calc(6 * var(--u)); height: auto; }
+.w-relogio.dir .data { padding-left: 0; border-left: 0; }
+.w-relogio.dir .tmrow { justify-content: flex-start; gap: calc(4 * var(--u)); }
+.w-relogio.dir .tmrow button { min-width: calc(30 * var(--u)); padding: 0 calc(8 * var(--u)); }
+.w-relogio.dir .tmrow .un, .w-relogio.dir .tmrow .cron span { display: none; }
+.w-relogio.dir .tmrow .cron { padding: 0; width: calc(30 * var(--u)); }
+
+/* ---------- Timer (sempre como contexto): rótulo, tempo grande e botões empilhados ---------- */
+.w-timer { justify-content: center; gap: calc(12 * var(--u)); }

@@ -1,0 +1,30 @@
+/* Reduzir movimento (configuração do Windows): sem mola, sem escala, só fade.
+   Carregado por último: sobrepõe as transições dos outros arquivos com a mesma especificidade. */
+@media (prefers-reduced-motion: reduce) {
+  #ilha {
+    transition: width 1ms, height 1ms, border-radius 1ms, opacity 200ms ease;
+  }
+  #palco::before { transition: opacity 200ms ease; }
+  #palco.oculta #ilha, #palco.trocando #ilha { translate: -50% 0; }
+  #palco.oculta::before, #palco.trocando::before { translate: -50% 0; }
+  #palco[data-estado="compacta"] #ilha:active { scale: 1; }
+  .v, .v.on { scale: 1; translate: 0 0; transition: opacity 160ms ease; }
+  .v.on { transition-delay: 60ms; }
+  .v-inicio > *, .v-inicio.on > *, .v-sistema > *, .v-sistema.on > *, .v-prateleira > *, .v-prateleira.on > *, .v-notas > *, .v-notas.on > *, .v-agenda > *, .v-agenda.on > *, .v-config > *, .v-config.on > * { translate: 0 0; transition: none; }
+  .priv, .ponto { transition: none; }
+  .bt button, .vb, .tmrow button, .tx-bt button, .capa[data-acao], .abas button { transition: background 120ms ease; }
+  .bt button:active, .vb:active, .tmrow button:active, .tx-bt button:active, .capa[data-acao]:active, .abas button:active { scale: 1; }
+  .pr-card, .bm, .bm-ic, .bm-cheio, .cl-bt, .ru-entrar, .ck, .sd-item, .sd-mic, .cf-linha, .cf-chave, .cf-chave::after { transition: background 120ms ease; }
+  .pr-card:active, .bm:active, .bm-ic:active, .bm-cheio:active, .cl-bt:active, .ru-entrar:active, .sd-item:active, .sd-mic:active { scale: 1; }
+  .abas, #palco.com-abas .abas { transition: opacity 160ms ease; }
+  .abas .ind { transition: none; }
+  .v-alerta.on .al-ic { animation: none; }
+  .bt .play .ic { transition: opacity 120ms ease; scale: 1; }
+  .trilho { transition: none; }
+  .vt, .vf { transition: none; }
+  .barra i { transition: none; }
+  #palco .eq b { transform: scaleY(0.6); }
+  /* mesma especificidade da regra que liga a rolagem (midia.css); vale por vir depois */
+  #palco:not(.oculta) .v-inicio.on .w-midia .tit.rola > span { animation: none; }
+  .v-compacta .tit { transition: opacity 120ms ease; }
+}

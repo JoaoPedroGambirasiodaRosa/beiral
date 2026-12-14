@@ -1,0 +1,23 @@
+/* Espiada de momento (ilha fechada): ícone ou miniatura em círculo + texto numa linha, por 3–4 s.
+   --c = cor do círculo em "r, g, b" (neutro por padrão; verde, laranja e vermelho como no resto do projeto). */
+.mo-ic {
+  --c: 255, 255, 255;
+  position: relative; flex: none; overflow: hidden;
+  width: calc(24 * var(--u)); height: calc(24 * var(--u));
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: rgba(var(--c), 0.16);
+  color: rgb(var(--c));
+}
+.v-momento.verde .mo-ic { --c: 48, 209, 88; background: rgba(var(--c), 0.18); }
+.v-momento.laranja .mo-ic { --c: 255, 159, 10; background: rgba(var(--c), 0.18); }
+.v-momento.vermelho .mo-ic { --c: 255, 69, 58; background: rgba(var(--c), 0.18); }
+.mo-ic .ic { width: calc(14 * var(--u)); height: calc(14 * var(--u)); stroke-width: 1.9; }
+.mo-ic img { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Com miniatura: quadrado arredondado (como as capas e as miniaturas da bandeja) */
+.mo-ic.foto { border-radius: calc(7 * var(--u)); background: rgba(255, 255, 255, 0.1); }
+.mo-ic.foto img { display: block; }
+.mo-ic.foto .ic { display: none; }
+.mo-txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: calc(13.5 * var(--u)); line-height: calc(18 * var(--u)); letter-spacing: -0.005em; }
+.mo-txt b { font-weight: 600; }
+.mo-txt span { font-weight: 500; color: var(--texto-2); }

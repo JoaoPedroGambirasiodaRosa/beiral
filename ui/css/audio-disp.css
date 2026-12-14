@@ -1,0 +1,31 @@
+/* Aba Sistema, coluna da direita: saídas de áudio (a atual marcada) e o botão do microfone. */
+.sd-topo { display: flex; align-items: center; justify-content: space-between; gap: calc(8 * var(--u)); height: calc(24 * var(--u)); }
+.sd-rot { font-size: calc(12 * var(--u)); font-weight: 600; letter-spacing: 0.01em; color: var(--texto-2); }
+.sd-mic {
+  height: calc(24 * var(--u)); padding: 0 calc(10 * var(--u)) 0 calc(8 * var(--u));
+  display: flex; align-items: center; gap: calc(5 * var(--u));
+  border-radius: 999px; background: var(--ficha); color: var(--texto-2);
+  font-size: calc(12 * var(--u)); font-weight: 600; line-height: 1; white-space: nowrap;
+  transition: background var(--t-btn) ease, color var(--t-btn) ease, scale var(--t-btn) var(--suave);
+}
+.sd-mic .ic { width: calc(14 * var(--u)); height: calc(14 * var(--u)); stroke-width: 1.9; }
+.sd-mic:hover { background: var(--ficha-hover); color: var(--texto); }
+.sd-mic:active { scale: 0.94; transition-duration: 60ms; }
+.sd-mic.mudo { background: rgba(255, 69, 58, 0.18); color: #ff453a; }
+.sd-mic.mudo:hover { background: rgba(255, 69, 58, 0.28); }
+
+.sd-lista { display: flex; flex-direction: column; gap: calc(2 * var(--u)); min-height: 0; }
+.sd-item {
+  height: calc(24 * var(--u)); padding: 0 calc(8 * var(--u));
+  display: flex; align-items: center; gap: calc(8 * var(--u));
+  border-radius: calc(12 * var(--u)); color: var(--texto-2);
+  transition: background var(--t-btn) ease, color var(--t-btn) ease, scale var(--t-btn) var(--suave);
+}
+.sd-item:hover { background: var(--f-hover); color: var(--texto); }
+.sd-item:active { scale: 0.97; transition-duration: 60ms; }
+.sd-item.atual { background: var(--ficha); color: var(--texto); }
+.sd-item .sd-ic { width: calc(14 * var(--u)); height: calc(14 * var(--u)); stroke-width: 1.8; }
+.sd-nome { flex: 1; min-width: 0; font-size: calc(13.5 * var(--u)); font-weight: 500; line-height: calc(18 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.sd-item .sd-ok { width: calc(14 * var(--u)); height: calc(14 * var(--u)); stroke-width: 2.2; opacity: 0; }
+.sd-item.atual .sd-ok { opacity: 1; color: var(--verde); }
+.sd-nada { padding: calc(4 * var(--u)) calc(8 * var(--u)); font-size: calc(13.5 * var(--u)); color: var(--texto-3); }

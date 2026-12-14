@@ -1,0 +1,36 @@
+/* Indicador de privacidade (verde = câmera, laranja = microfone, como no iOS), sempre por cima.
+   Nas pílulas é só um ponto na faixa do cabeçalho (--cab); nos estados de hover vira círculo com ícone. */
+.priv {
+  position: absolute;
+  right: calc(12 * var(--ue)); top: 0;
+  height: var(--cab);
+  display: flex; align-items: center; gap: calc(6 * var(--ue));
+  z-index: 6;
+  pointer-events: none;
+  transition: height var(--t-mf) var(--c-mf), right var(--t-mf) var(--c-mf);
+}
+#palco.com-abas .priv { right: calc(20 * var(--ug)); gap: calc(6 * var(--ug)); }
+/* Sem ponto aceso o contêiner está vazio: nada a transicionar (poupa estilo e layout a cada quadro do morph) */
+#palco:not(.tem-priv) .priv { transition: none; }
+.ponto {
+  display: none;
+  place-items: center;
+  width: var(--ponto); height: var(--ponto);
+  border-radius: 50%;
+  color: rgba(0,0,0,0.78);
+  transition: width var(--t-mf) var(--c-mf), height var(--t-mf) var(--c-mf);
+}
+.ponto.cam { background: var(--verde); }
+.ponto.mic { background: var(--laranja); }
+.ponto.mud { background: #ff453a; }   /* microfone mudo: vermelho fixo */
+/* Indicadores das atividades que não são a principal (só na ilha fechada; o render zera na aberta) */
+.ponto.x-tmr { background: var(--tcor); }
+.ponto.x-mid { background: var(--tom); }
+.ponto.x-cld { background: var(--texto); }
+#palco.x-cld-esp .ponto.x-cld { background: var(--laranja); }
+#palco.tmr-pausa .ponto.x-tmr { opacity: 0.55; }
+#palco.cam .ponto.cam, #palco.mic .ponto.mic, #palco.mudo .ponto.mud,
+#palco.x-tmr .ponto.x-tmr, #palco.x-mid .ponto.x-mid, #palco.x-cld .ponto.x-cld { display: grid; }
+.ponto .ic { width: calc(11 * var(--ue)); height: calc(11 * var(--ue)); stroke-width: 2; opacity: 0; transition: opacity var(--t-sai) ease; }
+#palco.com-abas .ponto { width: var(--ponto-g); height: var(--ponto-g); }
+#palco.com-abas .ponto .ic { width: calc(12 * var(--ug)); height: calc(12 * var(--ug)); opacity: 1; transition: opacity var(--t-entra) ease 160ms; }

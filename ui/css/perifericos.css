@@ -1,0 +1,12 @@
+/* Aba Sistema: fichas dos periféricos conectados (ícone do tipo + bateria; vermelho em 15% ou menos). */
+.sis-perifs { display: flex; gap: calc(6 * var(--u)); height: calc(26 * var(--u)); }
+.sis-perifs.fora { display: none; }
+.pf {
+  display: flex; align-items: center; gap: calc(6 * var(--u));
+  padding: 0 calc(10 * var(--u)); min-width: 0;
+  border-radius: 999px; background: var(--ficha); color: var(--texto);
+  font-size: calc(13.5 * var(--u)); font-weight: 600; line-height: 1;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.pf .ic { width: calc(15 * var(--u)); height: calc(15 * var(--u)); stroke-width: 1.8; }
+.pf.baixa { background: rgba(255, 69, 58, 0.18); color: #ff453a; }

@@ -1,0 +1,36 @@
+/* Configurações: duas colunas de linhas "rótulo + interruptor". Altura útil: 142 unidades (5 linhas). */
+.cf-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.cf-linha {
+  display: flex; align-items: center; justify-content: space-between; gap: calc(10 * var(--u));
+  width: calc(100% + 16 * var(--u)); height: calc(27 * var(--u)); margin: 0 calc(-8 * var(--u)); padding: 0 calc(8 * var(--u));
+  border-radius: calc(9 * var(--u));
+  text-align: left; color: var(--texto);
+  font-size: calc(13.5 * var(--u)); line-height: 1;
+}
+button.cf-linha { transition: background var(--t-btn) ease; }
+button.cf-linha:hover { background: var(--f-hover); }
+.cf-linha > span:first-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: calc(18 * var(--u)); }
+
+.cf-chave {
+  position: relative; flex: none;
+  width: calc(32 * var(--u)); height: calc(19 * var(--u));
+  border-radius: 999px; background: rgba(255, 255, 255, 0.22);
+  transition: background-color 160ms ease;
+}
+.cf-chave::after {
+  content: ""; position: absolute; left: calc(2 * var(--u)); top: calc(2 * var(--u));
+  width: calc(15 * var(--u)); height: calc(15 * var(--u));
+  border-radius: 50%; background: #fff;
+  transition: transform 160ms var(--suave);
+}
+[aria-checked="true"] > .cf-chave { background: var(--verde); }
+[aria-checked="true"] > .cf-chave::after { transform: translateX(calc(13 * var(--u))); }
+
+.cf-seg { flex: none; display: flex; gap: calc(2 * var(--u)); padding: calc(2 * var(--u)); border-radius: 999px; background: var(--ficha); }
+.cf-seg button {
+  height: calc(19 * var(--u)); padding: 0 calc(9 * var(--u)); border-radius: 999px;
+  font-size: calc(12 * var(--u)); font-weight: 600; line-height: 1; color: var(--texto-2);
+}
+.cf-seg button:hover { color: var(--texto); }
+.cf-seg button[aria-checked="true"] { background: var(--texto); color: #000; }
+.v-config .cab-acoes .fora { display: none; }

@@ -1,0 +1,50 @@
+/* Claude Code: pedido de permissão (Início inteiro) e ilha fechada com pedido pendente.
+   Laranja só como cor de estado (como o microfone e a bateria fraca). */
+
+/* ---------- Widget do Início (esq, ocupa as duas colunas) ---------- */
+.w-claude { justify-content: space-between; gap: calc(8 * var(--u)); }
+.cl-topo { display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--u)); height: calc(18 * var(--u)); }
+.cl-rot { display: flex; align-items: center; gap: calc(6 * var(--u)); min-width: 0; color: var(--laranja); font-size: calc(13.5 * var(--u)); font-weight: 600; line-height: calc(18 * var(--u)); }
+.cl-rot .ic { width: calc(16 * var(--u)); height: calc(16 * var(--u)); stroke-width: 1.9; }
+.cl-rot span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-ferr { flex: none; padding: 0 calc(10 * var(--u)); height: calc(20 * var(--u)); line-height: calc(20 * var(--u)); border-radius: 999px; background: var(--ficha); color: var(--texto-2); font-size: calc(12 * var(--u)); font-weight: 600; }
+.cl-ferr:empty { display: none; }
+.cl-cmd {
+  flex: 1; min-height: 0;
+  padding: calc(6 * var(--u)) calc(10 * var(--u));
+  border-radius: calc(10 * var(--u));
+  background: var(--ficha);
+  font-family: "Cascadia Mono", "Cascadia Code", Consolas, monospace;
+  font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u));
+  color: var(--texto);
+  overflow: hidden; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+}
+.cl-base { display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--u)); height: calc(32 * var(--u)); }
+.cl-fila { font-size: calc(12 * var(--u)); color: var(--texto-2); white-space: nowrap; }
+.cl-bts { display: flex; align-items: center; gap: calc(8 * var(--u)); margin-left: auto; }
+.cl-bt {
+  display: grid; place-items: center;
+  height: calc(32 * var(--u)); padding: 0 calc(16 * var(--u));
+  border-radius: 999px;
+  font-size: calc(13.5 * var(--u)); font-weight: 600; line-height: 1; white-space: nowrap;
+  transition: background var(--t-btn) ease, color var(--t-btn) ease, scale 240ms var(--mola);
+}
+.cl-bt:active { scale: 0.94; transition-duration: 60ms; }
+.cl-bt.permitir { background: var(--verde); color: #000; padding: 0 calc(22 * var(--u)); }
+.cl-bt.permitir:hover { background: color-mix(in srgb, var(--verde) 82%, #fff); }
+.cl-bt.negar { background: var(--ficha); color: var(--texto); }
+.cl-bt.negar:hover { background: var(--ficha-hover); }
+.cl-bt.terminal { color: var(--texto-2); padding: 0 calc(10 * var(--u)); }
+.cl-bt.terminal:hover { color: var(--texto); background: var(--f-hover); }
+
+/* ---------- Beiral fechada: terminal laranja à esquerda, contagem à direita, frase só na espiada ---------- */
+.cl-ic {
+  width: calc(24 * var(--u)); height: calc(24 * var(--u)); flex: none;
+  display: grid; place-items: center; border-radius: 50%;
+  background: rgba(255, 159, 10, 0.18); color: var(--laranja);
+}
+.cl-ic .ic { width: calc(15 * var(--u)); height: calc(15 * var(--u)); stroke-width: 1.9; }
+.cl-msg { flex: 1; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; font-size: calc(13.5 * var(--u)); font-weight: 600; opacity: 0; transition: opacity var(--t-sai) ease; }
+#palco.cl-espiada .cl-msg { opacity: 1; transition: opacity var(--t-entra) ease 120ms; }
+.cl-n { flex: none; min-width: calc(12 * var(--u)); text-align: right; color: var(--laranja); font-size: calc(13.5 * var(--u)); font-weight: 700; line-height: 1; }

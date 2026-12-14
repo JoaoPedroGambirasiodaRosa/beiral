@@ -1,0 +1,60 @@
+/* Abas (só na ilha aberta): ícones no canto esquerdo do topo, a ativa numa pílula que desliza.
+   À direita do topo ficam os pontos de privacidade. */
+.abas {
+  position: absolute;
+  left: calc(20 * var(--ug)); top: calc(8 * var(--ug));
+  display: flex; gap: calc(4 * var(--ug));
+  z-index: 6;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--t-sai) ease, visibility 0s linear var(--t-sai);
+}
+#palco.com-abas .abas {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--t-entra) ease var(--t-atraso), visibility 0s;
+}
+/* Indicador único que desliza por transform até o ícone ativo (--ai = índice da aba; passo 44 = botão 40 +
+   gap 4). Ao abrir a ilha o js/abas.js põe transition: none no próprio indicador (sem deslizar do lugar antigo). */
+.abas .ind {
+  position: absolute; left: 0; top: 0;
+  width: calc(40 * var(--ug)); height: calc(26 * var(--ug));
+  border-radius: 999px;
+  background: rgba(255,255,255,0.14);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+  transform: translateX(calc(var(--ai, 0) * 44 * var(--ug)));
+  transition: transform 240ms var(--mola-suave);
+  pointer-events: none;
+}
+.abas button {
+  z-index: 1;
+  position: relative;
+  display: grid; place-items: center;
+  width: calc(40 * var(--ug)); height: calc(26 * var(--ug));
+  border-radius: 999px;
+  color: var(--texto-2);
+  transition: background var(--t-btn) ease, color var(--t-btn) ease, scale var(--t-btn) var(--suave);
+}
+.abas button.fora { display: none; }
+.abas button:hover { color: var(--texto); background: var(--f-hover); }
+.abas button:active { scale: 0.94; background: var(--f-ativo); }
+.abas button.on { color: var(--texto); }
+.abas button.on:hover, .abas button.on:active { background: transparent; }
+/* Selos: contador da Prateleira (itens) e ponto de Notas (tarefas pendentes) */
+.selo, .ponto-aba { display: none; position: absolute; pointer-events: none; }
+.selo.on {
+  display: grid; place-items: center;
+  top: calc(-3 * var(--ug)); right: calc(2 * var(--ug));
+  min-width: calc(15 * var(--ug)); height: calc(15 * var(--ug)); padding: 0 calc(4 * var(--ug));
+  border-radius: 999px; background: var(--texto); color: #000;
+  font-size: calc(12 * var(--ug)); font-weight: 700; line-height: 1; font-style: normal;
+}
+.ponto-aba.on {
+  display: block;
+  top: calc(1 * var(--ug)); right: calc(7 * var(--ug));
+  width: calc(7 * var(--ug)); height: calc(7 * var(--ug));
+  border-radius: 50%; background: var(--laranja);
+}
+.abas .ic { width: calc(17 * var(--ug)); height: calc(17 * var(--ug)); stroke-width: 1.8; }

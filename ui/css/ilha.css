@@ -1,0 +1,127 @@
+/* A pílula: dimensões por estado (o #ilha morfa entre elas) e a zona de hover */
+#palco {
+  position: fixed;
+  left: 0; top: 0;
+  width: var(--palco-w);
+  height: var(--palco-h);
+  --tom: rgba(255, 255, 255, 0.9);   /* o js/capa.js troca pela cor da capa */
+  --u: var(--ue);                    /* unidade de conteúdo; os estados abertos usam --ug */
+  --np: 0;                           /* quantos pontos de privacidade estão acesos (0–2) */
+  --hh: 0;                           /* 1 quando o tempo do timer passa de 1 h (h:mm:ss) */
+  --tcor: var(--laranja);            /* timer laranja, cronômetro branco */
+  --w-timer-c: calc(var(--w-timer) + (var(--np) * 16 + var(--hh) * 14) * var(--ue));
+  /* Compacta: asas de largura fixa (capa | meio preto | equalizador ou tempo). Na espiada (troca de
+     faixa) o meio mostra o título e a largura segue o título (--tit-w, medido no js/midia.js). */
+  --w-asas: calc((174 + var(--np) * 16) * var(--ue));
+  --w-espiada: calc((91 + var(--np) * 12) * var(--ue) + clamp(60 * var(--ue), var(--tit-w, 110px), 150 * var(--ue)));
+  --w-compacta: var(--w-asas);
+  /* Fechada com pedido do Claude: asas como a mídia; na espiada alarga para a frase */
+  --w-claude: calc((172 + var(--np) * 16) * var(--ue));
+  --w-claude-esp: calc((262 + var(--np) * 16) * var(--ue));
+  /* Espiada de momento (print, periférico, Claude terminou...): ícone + texto numa linha, largura pelo texto (--mo-tw, medido no JS) */
+  --w-momento: calc((53 + var(--np) * 16) * var(--ue) + clamp(80 * var(--ue), var(--mo-tw, 150px), 250 * var(--ue)));
+  /* Início: uma ou duas colunas (classes postas pelo js/inicio.js) */
+  --w-inicio: var(--w-aberta-1);
+  --h-inicio-c: var(--h-inicio);
+  /* Aviso e alerta também acompanham o texto (medido no JS): partes fixas + texto limitado */
+  --w-aviso: calc((75 + var(--np) * 12) * var(--ue) + clamp(90 * var(--ue), var(--av-tw, 215px), 290 * var(--ue)));
+  --w-alerta: calc((78 + var(--np) * 13) * var(--ue) + clamp(110 * var(--ue), var(--al-tw, 226px), 300 * var(--ue)));
+  --w: var(--w-ociosa); --h: var(--h-ociosa); --r: var(--r-ociosa);
+  --cab: calc(10 * var(--ue));       /* altura da faixa de cabeçalho (onde ficam os pontos de privacidade) */
+  --zw: var(--zona-ociosa-w); --zh: var(--zona-ociosa-h);
+  --t-mf: var(--t-morph); --c-mf: var(--mola-abre);   /* duração e curva do morph */
+}
+#palco.fechando { --t-mf: var(--t-fecha); --c-mf: var(--fecha); }
+#palco[data-estado="ociosa"].tem-priv { --w: var(--w-ociosa-priv); --h: var(--h-ociosa-priv); --r: var(--r-ociosa-priv); --cab: var(--h-ociosa-priv); }
+#palco:not([data-estado="ociosa"]) {
+  --zw: calc(var(--w) + 12 * var(--u));
+  --zh: calc(var(--h) + 6 * var(--u));
+}
+#palco.espiada { --w-compacta: var(--w-espiada); }
+#palco.inicio-2 { --w-inicio: var(--w-aberta-2); }
+#palco.inicio-tmr { --h-inicio-c: var(--h-inicio-tmr); }
+#palco.inicio-ctx { --h-inicio-c: var(--h-inicio-ctx); }
+#palco.inicio-midia { --h-inicio-c: var(--h-inicio-midia); }
+#palco.inicio-midia.sem-dur { --h-inicio-c: var(--h-inicio-midia-sd); }
+#palco.inicio-claude { --h-inicio-c: var(--h-inicio-claude); }
+#palco.cl-espiada { --w-claude: var(--w-claude-esp); }
+#palco[data-estado="compacta"]   { --w: var(--w-compacta);   --h: var(--h-compacta);   --r: var(--r-compacta);   --cab: var(--h-compacta); }
+#palco[data-estado="inicio"]     { --u: var(--ug); --w: var(--w-inicio);    --h: var(--h-inicio-c);   --r: var(--r-aberta);     --cab: calc(42 * var(--ug)); }
+#palco[data-estado="transiente"] { --w: var(--w-transiente); --h: var(--h-transiente); --r: var(--r-transiente); --cab: var(--h-transiente); }
+#palco.aviso[data-estado="transiente"] { --w: var(--w-aviso); }
+#palco[data-estado="timer"]      { --w: var(--w-timer-c); --h: var(--h-timer); --r: var(--r-timer); --cab: var(--h-timer); }
+#palco[data-estado="sistema"]    { --u: var(--ug); --w: var(--w-sistema); --h: var(--h-sistema); --r: var(--r-aberta); --cab: calc(42 * var(--ug)); }
+#palco[data-estado="trabalha"]   { --w: var(--w-claude);     --h: var(--h-compacta);   --r: var(--r-compacta);   --cab: var(--h-compacta); }
+#palco[data-estado="momento"]    { --w: var(--w-momento);    --h: var(--h-compacta);   --r: var(--r-compacta);   --cab: var(--h-compacta); }
+#palco[data-estado="claude"]     { --w: var(--w-claude);     --h: var(--h-compacta);   --r: var(--r-compacta);   --cab: var(--h-compacta); }
+#palco[data-estado="prateleira"], #palco[data-estado="notas"], #palco[data-estado="agenda"], #palco[data-estado="config"] { --u: var(--ug); --w: var(--w-aba); --h: var(--h-aba); --r: var(--r-aberta); --cab: calc(42 * var(--ug)); }
+#palco[data-estado="alerta"]     { --w: var(--w-alerta);     --h: var(--h-alerta);     --r: var(--r-alerta);     --cab: var(--h-alerta); }
+
+#palco.cron { --tcor: #fff; }
+
+/* Gaveta: a ilha sai da borda de cima da tela (a janela fica colada no topo do monitor).
+   Topo reto, cantos arredondados só embaixo (--r) e, nos dois lados do topo, curvas côncavas
+   (--fil) que fazem a ilha parecer a moldura do monitor avançando para dentro da tela. */
+@property --fil { syntax: '<length>'; inherits: true; initial-value: 0px; }
+#palco { --fil: calc(6 * var(--ue)); }
+#palco[data-estado="ociosa"] { --fil: calc(4 * var(--ue)); }
+/* Aberta: curvas maiores (600 + 2 x 18 unidades = 678 px, cabe na janela de 700) */
+#palco.com-abas { --fil: calc(18 * var(--ug)); }
+
+/* Curvas côncavas: um elemento só, mais largo que a ilha em --fil de cada lado; o meio fica
+   escondido atrás da ilha. Cada quadrado de curva entra 1 px sob a ilha, para não sobrar fresta
+   de subpixel na junção. Mesma curva e duração da ilha, então morfam juntas. */
+#palco::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 0;
+  translate: -50% 0;
+  width: calc(var(--w) + 2 * var(--fil));
+  height: var(--fil);
+  background:
+    radial-gradient(circle at 0 100%, transparent calc(var(--fil) - 0.7px), var(--preto) var(--fil)) left top / calc(var(--fil) + 1px) var(--fil) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--fil) - 0.7px), var(--preto) var(--fil)) right top / calc(var(--fil) + 1px) var(--fil) no-repeat;
+  pointer-events: none;
+  transition:
+    width var(--t-mf) var(--c-mf),
+    --fil var(--t-mf) var(--suave),
+    opacity 240ms ease,
+    translate 260ms var(--suave);
+}
+
+/* Zona de hover: sem transição, cobre a pílula e a margem extra (é também a área interativa) */
+#zona {
+  position: absolute;
+  left: 50%; top: 0;
+  translate: -50% 0;
+  width: var(--zw);
+  height: var(--zh);
+}
+
+#ilha {
+  position: absolute;
+  left: 50%; top: 0;
+  translate: -50% 0;
+  width: var(--w);
+  height: var(--h);
+  border-radius: 0 0 var(--r) var(--r);
+  transform-origin: 50% 0;
+  background: var(--preto);
+  color: var(--texto);
+  overflow: hidden;
+  transition:
+    width var(--t-mf) var(--c-mf),
+    height var(--t-mf) var(--c-mf),
+    border-radius var(--t-mf) var(--c-mf),
+    opacity 240ms ease,
+    translate 260ms var(--suave),
+    scale 240ms var(--suave);
+}
+
+#palco[data-estado="compacta"] #ilha:active { scale: 0.975; }
+
+/* Oculta (tela cheia) e troca de monitor: a gaveta recolhe para dentro da borda e volta descendo */
+#palco.oculta #ilha { opacity: 0; translate: -50% calc(-100% - 4px); pointer-events: none; }
+#palco.trocando #ilha { opacity: 0; translate: -50% calc(-100% - 4px); transition: none; }
+#palco.oculta::before, #palco.trocando::before { opacity: 0; translate: -50% -100%; }
+#palco.trocando::before { transition: none; }

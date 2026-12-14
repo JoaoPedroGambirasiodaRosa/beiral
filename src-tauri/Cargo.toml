@@ -1,0 +1,85 @@
+[package]
+name = "beiral"
+version = "1.0.0"
+description = "Beiral: ilha dinâmica para Windows, feita em Rust"
+authors = ["João Pedro Gambirasio da Rosa"]
+license = "MIT"
+repository = "https://github.com/JoaoPedroGambirasiodaRosa/beiral"
+publish = false
+edition = "2021"
+
+[lib]
+name = "beiral_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Necessário pelas macros #[implement] (o código gerado cita `windows_core::` direto).
+windows-core = "0.62"
+# Mesma versão que o crate `windows` já usa: IIterable (propriedades pedidas ao Devices.Enumeration).
+windows-collections = "0.3"
+rrule = "0.14.0"
+png = "0.18.1"
+chrono = "0.4.45"
+chrono-tz = "0.10"
+# Mesma versão que o tauri/wry já usam (não duplica): acesso ao ICoreWebView2_19 (meta de memória).
+webview2-com = "0.39"
+
+[dependencies.windows]
+version = "0.62"
+features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Devices_Enumeration",
+    "Media_Control",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+    "Win32_System_Wmi",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+    "Win32_UI_HiDpi",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_Devices_FunctionDiscovery",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Threading",
+    "Win32_System_SystemInformation",
+    "Win32_System_SystemServices",
+    "Win32_System_LibraryLoader",
+    "Win32_Security",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Input",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Networking_Connectivity",
+    "Web_Http",
+    "Web_Http_Headers",
+    "Win32_Globalization",
+    "Win32_UI_Shell_Common",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_Pipes",
+    "Win32_System_IO",
+    "Win32_Storage_FileSystem",
+    "Win32_Security_Authorization",
+]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+# unwind (não abort): as threads de serviço são supervisionadas com catch_unwind e reiniciam.
+panic = "unwind"
+strip = true

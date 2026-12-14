@@ -1,0 +1,110 @@
+/* Beiral: visual da gaveta que sai da borda de cima da tela. Preto puro, cor de destaque (--tom)
+   tirada da capa da mídia pelo js/capa.js. Tamanhos em "unidades": --e (fechada) e --g (aberta),
+   fixos em qualquer monitor (js/escala.js: aberta 640x190 e fechada ~185x32; janela 700x232).
+   Desempenho: nada de animation infinita, backdrop-filter nem sombra animada (a janela é desenhada
+   por software). Transições só em mudança de estado e hover.
+   Escala (em unidades): espaço 4/6/8/12/16/20 (margem lateral dos cartões de hover = 20, topo = abas);
+   raios: cartão 14, capa grande 14, capa pequena 6, botões e fichas = círculo/pílula, fechada 13,
+   ilha aberta 22 (só embaixo: em cima ela encosta na borda da tela); texto: 12 (xs) / 13.5 (sm) / 15 (md) / 36 (relógio e timer);
+   pesos: título 600, secundário 400/500; interação: hover +10% de fundo, clique escala .94, 140 ms.
+   Arquivos (nesta ordem): base, ilha, camadas, inicio, relogio, midia, volume, transiente, timer, alerta,
+   abas, sistema, audio-disp, perifericos, claude, sessoes, momento, prateleira, notas, agenda, config, privacidade, movimento. */
+:root {
+  --e: 1; --g: 1;
+  --ue: calc(1px * var(--e));
+  --ug: calc(1px * var(--g));
+  --palco-w: 700px;
+  --palco-h: 232px;
+
+  /* Dimensões por estado (compacta, aviso e alerta são calculados no #palco: dependem do texto).
+     Os estados abertos (abas) reservam --ab no topo para a barra de abas. */
+  --ab: calc(34 * var(--ug));
+  --w-ociosa: calc(110 * var(--ue));      --h-ociosa: calc(10 * var(--ue));      --r-ociosa: calc(5 * var(--ue));
+  --w-ociosa-priv: calc(136 * var(--ue)); --h-ociosa-priv: calc(22 * var(--ue)); --r-ociosa-priv: calc(11 * var(--ue));
+  /* Fechada (asas): capa à esquerda, equalizador ou tempo à direita, meio preto */
+  --h-compacta: calc(30 * var(--ue));     --r-compacta: calc(13 * var(--ue));
+  --w-timer: calc(118 * var(--ue));       --h-timer: calc(30 * var(--ue));       --r-timer: calc(13 * var(--ue));
+  --w-transiente: calc(256 * var(--ue));  --h-transiente: calc(36 * var(--ue));  --r-transiente: calc(15 * var(--ue));
+  --h-alerta: calc(52 * var(--ue));       --r-alerta: calc(22 * var(--ue));
+  /* Aberta: uma coluna (366) ou duas lado a lado (600); a altura segue o conteúdo do Início */
+  --w-aberta-1: calc(366 * var(--ug));    --w-aberta-2: calc(600 * var(--ug));   --r-aberta: calc(22 * var(--ug));
+  --h-inicio: calc(136 * var(--ug));      /* só o relógio */
+  --h-inicio-tmr: calc(168 * var(--ug));  /* relógio + timer */
+  --h-inicio-midia: calc(180 * var(--ug)); --h-inicio-midia-sd: calc(164 * var(--ug));   /* mídia (sem duração: sem barra) */
+  --w-sistema: var(--w-aberta-2);         --h-sistema: calc(194 * var(--ug));   /* duas colunas; nada passa de 200 */
+  --h-inicio-ctx: calc(176 * var(--ug));  /* relógio + reunião ou tarefas */
+  --h-inicio-claude: calc(184 * var(--ug)); /* pedido do Claude Code (duas colunas) */
+  --w-aba: var(--w-aberta-2);             --h-aba: calc(188 * var(--ug));   /* Prateleira, Notas, Agenda */
+
+  /* Zona de hover da ociosa: generosa, abre sem mirar */
+  --zona-ociosa-w: calc(260 * var(--ue)); --zona-ociosa-h: calc(40 * var(--ue));
+
+  /* Movimento */
+  --mola: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --t-btn: 140ms;
+  --suave: cubic-bezier(0.25, 0.8, 0.3, 1);
+  --mola-suave: cubic-bezier(0.3, 1.2, 0.5, 1);   /* indicador de aba: overshoot mínimo */
+  --t-morph: 340ms;
+  /* Morph da ilha: abrir/crescer com mola curta; fechar (aberta -> fechada) rápido e sem quique.
+     O render põe .fechando no #palco só durante o fechamento. */
+  --mola-abre: cubic-bezier(0.2, 1.15, 0.32, 1);
+  --fecha: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fecha: 230ms;
+  --t-sai: 140ms;
+  --t-entra: 160ms;
+  --t-atraso: 40ms;
+  --t-escalona: 24ms;
+
+  /* Cores */
+  --preto: #000;
+  --texto: rgba(255, 255, 255, 0.95);
+  /* Secundário/terciário com contraste confortável (legível a distância) */
+  --texto-2: rgba(255, 255, 255, 0.68);
+  --texto-3: rgba(255, 255, 255, 0.52);
+  --trilho: rgba(255, 255, 255, 0.16);
+  /* Interação: fundos de botão (hover/clique) e de ficha (repouso/hover) */
+  --f-hover: rgba(255, 255, 255, 0.10);
+  --f-ativo: rgba(255, 255, 255, 0.16);
+  --ficha: rgba(255, 255, 255, 0.08);
+  --ficha-hover: rgba(255, 255, 255, 0.14);
+  --verde: #30d158;
+  --laranja: #ff9f0a;
+  --fonte: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", sans-serif;
+  --fonte-rel: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+
+  --ponto: calc(8 * var(--ue));
+  --ponto-g: calc(20 * var(--ug));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Números tabulares em tudo (relógio, tempos e porcentagens não "dançam") */
+html, body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: var(--fonte);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+/* Botões sem aparência nativa; cada componente define forma, cor e movimento */
+.tmrow button, .bt button, .vb, .tx-bt button, .abas button, .b {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+/* Ícones: traço consistente; o tamanho padrão segue a unidade de conteúdo */
+.ic {
+  width: calc(20 * var(--u)); height: calc(20 * var(--u));
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
